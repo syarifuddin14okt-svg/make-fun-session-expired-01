@@ -18,8 +18,16 @@ const LIMIT = 199;
 // it read as a real notice for half a beat before the ex lands;
 // "kept" (not "took") leaves the work hostage, and "demand proof"
 // sharpens the final password beat without spending extra words.
+// Revision 3: "has expired" is generic; expiring "one click from
+// Submit" names the exact painful moment, and "waited until you'd
+// finished" replaces the vague "fully invested" with completed work
+// the reader can picture losing — crueller timing, fewer words.
+// Revision 4: "everything unsaved" compresses the hostage beat, and
+// ending on "the password you swore you'd never need again" swaps a
+// flat memory test for a callback to the reader's own hubris — the
+// ex gets the last word, and the punch lands on "again".
 const LINE =
-  "For your security, your session has expired. Like an ex, we waited until you were fully invested, kept everything you hadn't saved, and now demand proof you still remember the password.";
+  "For your security, your session expired one click from Submit. Like an ex, we waited until you'd finished, kept everything unsaved, and now demand the password you swore you'd never need again.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
