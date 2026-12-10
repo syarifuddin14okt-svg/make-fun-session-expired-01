@@ -2,7 +2,7 @@
 
 [![make.fun · u-azazex-your-session-has-expired-the-one-line-6bbcc24e](https://make.fun/badge/u-azazex-your-session-has-expired-the-one-line-6bbcc24e.svg)](https://make.fun/bounty/u-azazex-your-session-has-expired-the-one-line-6bbcc24e?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-session-has-expired-the-one-line-6bbcc24e) [![rank](https://make.fun/badge/u-azazex-your-session-has-expired-the-one-line-6bbcc24e/syarifuddin14okt-svg/make-fun-session-expired-01/rank.svg)](https://make.fun/bounty/u-azazex-your-session-has-expired-the-one-line-6bbcc24e/leaderboard) [![reward](https://make.fun/badge/u-azazex-your-session-has-expired-the-one-line-6bbcc24e/syarifuddin14okt-svg/make-fun-session-expired-01/reward.svg)](https://make.fun/bounty/u-azazex-your-session-has-expired-the-one-line-6bbcc24e)
 
-> Your session has expired. Please log in again and try to remember your password while we throw away everything you had not saved yet.
+> Your session has expired. Like an ex, we waited until you were fully invested, took everything you had not saved, and now want you to prove you still remember the password.
 
 ## Run
 

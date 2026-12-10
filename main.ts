@@ -11,8 +11,11 @@ import { join } from "node:path";
 
 const LIMIT = 199;
 
+// Revision 1: the flat draft merely listed the annoyances. Giving the
+// notice an ex's motives turns the timing cruel — it waited until the
+// user was invested before taking the unsaved work hostage.
 const LINE =
-  "Your session has expired. Please log in again and try to remember your password while we throw away everything you had not saved yet.";
+  "Your session has expired. Like an ex, we waited until you were fully invested, took everything you had not saved, and now want you to prove you still remember the password.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
