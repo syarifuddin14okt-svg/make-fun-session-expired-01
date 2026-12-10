@@ -1,53 +1,50 @@
-// session-expired-01 — make.fun entry for
-// "Your Session Has Expired — exactly one line ≤199 chars"
-// (u-azazex-your-session-has-expired-the-one-line-6bbcc24e).
+// One session-expired notice, rewritten as a breakup text.
 //
-// Node 22, standard library only. Writes one line — the
-// session-expired notice rewritten funny and painful — to
-// $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
-// Deterministic: no network, no model call, no randomness.
+// The pain everyone recognises: the logout never strikes while
+// you are idle. It waits for the finished, unsaved form, then
+// asks for the password you were promised you would not need.
+//
+// Node standard library only. Deterministic — the same line on
+// every run, no network, no randomness, no model call.
+
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LIMIT = 199;
+const MAX_CHARACTERS = 199;
 
-// Revision 1: the flat draft merely listed the annoyances. Giving the
-// notice an ex's motives turns the timing cruel — it waited until the
-// user was invested before taking the unsaved work hostage.
-// Revision 2: opening with the bureaucratic "For your security" makes
-// it read as a real notice for half a beat before the ex lands;
-// "kept" (not "took") leaves the work hostage, and "demand proof"
-// sharpens the final password beat without spending extra words.
-// Revision 3: "has expired" is generic; expiring "one click from
-// Submit" names the exact painful moment, and "waited until you'd
-// finished" replaces the vague "fully invested" with completed work
-// the reader can picture losing — crueller timing, fewer words.
-// Revision 4: "everything unsaved" compresses the hostage beat, and
-// ending on "the password you swore you'd never need again" swaps a
-// flat memory test for a callback to the reader's own hubris — the
-// ex gets the last word, and the punch lands on "again".
-const LINE =
-  "For your security, your session expired one click from Submit. Like an ex, we waited until you'd finished, kept everything unsaved, and now demand the password you swore you'd never need again.";
+// Revision: "watched you finish, saved nothing" was abstract.
+// Naming the hour of unsaved work makes the loss concrete —
+// the reader feels the exact evening this notice ruined.
+// Revision: "want" was too polite for a hostage-taker; trading
+// "your hour" for "an hour" buys room for "demand", so the
+// password beat lands as an order, not a request.
+const NOTICE =
+  "For your security, your session expired one click from Submit: we watched an hour of unsaved work finish, kept none of it, and now demand the password you swore you'd never need again. Love, your ex.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-
-function main(): void {
-  const text = LINE.trim();
-  if (text.length < 1 || text.length > LIMIT) {
+function checkNotice(notice: string): number {
+  const characters = [...notice].length;
+  if (characters < 1 || characters > MAX_CHARACTERS) {
     throw new Error(
-      `entry line is ${text.length} characters, outside the 1-${LIMIT} gate`,
+      `notice is ${characters} characters; the limit is 1-${MAX_CHARACTERS}`,
     );
   }
-  if (!/\S/.test(text)) {
-    throw new Error("entry line is blank");
+  if (/[\r\n]/.test(notice)) {
+    throw new Error("notice must fit on exactly one line");
   }
-  if (text.includes("\n")) {
-    throw new Error("entry must be a single line");
+  if (notice.trim() !== notice) {
+    throw new Error("notice must not start or end with whitespace");
   }
-  mkdirSync(outDir, { recursive: true });
-  const target = join(outDir, "entry.txt");
-  writeFileSync(target, text, "utf8");
-  console.log(`wrote ${text.length} characters to ${target}`);
+  return characters;
+}
+
+function main(): void {
+  const characters = checkNotice(NOTICE);
+  const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  mkdirSync(outputDirectory, { recursive: true });
+  const outputFile = join(outputDirectory, "entry.txt");
+  writeFileSync(outputFile, `${NOTICE}\n`, "utf8");
+  console.log(NOTICE);
+  console.log(`${characters} characters -> ${outputFile}`);
 }
 
 main();
